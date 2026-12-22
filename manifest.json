@@ -1,0 +1,26 @@
+{
+  "name": "Gerador de Capa de Operação — Polícia Civil RS",
+  "short_name": "Capa Operação",
+  "description": "Gerador de Capa de Operação Policial em formato A4 com QR Codes de geolocalização e equipe — Polícia Civil RS",
+  "version": "3.0.0",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
