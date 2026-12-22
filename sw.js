@@ -1,6 +1,7 @@
-const CACHE_NAME = 'gerador-capa-operacao-v3';
+const CACHE_NAME = 'gerador-capa-operacao-v4';
 const ASSETS = [
   './',
+  './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
@@ -23,11 +24,12 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
   if (event.request.method !== 'GET') return;
   event.respondWith(
     fetch(event.request)
       .then((resp) => {
-        if (resp && resp.status === 200) {
+        if (resp && resp.status === 200 && url.origin === self.location.origin) {
           const clone = resp.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
