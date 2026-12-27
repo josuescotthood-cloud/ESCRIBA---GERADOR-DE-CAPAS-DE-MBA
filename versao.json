@@ -1,14 +1,14 @@
 {
-  "versao": "5.6.1",
-  "html": "gerador_capa_operacao_v5_6_1.html",
+  "versao": "5.6.2",
+  "html": "gerador_capa_operacao_v5_6_2.html",
   "arquivos": [
     "index.html",
-    "gerador_capa_operacao_v5_6_1.html",
+    "gerador_capa_operacao_v5_6_2.html",
     "manifest.json",
     "sw.js",
     "versao.json",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Auto-descoberta automatica de portas do ESCRIBA HUB (8080-8095) para sincronizacao de unidade e policiais."
+  "notas": "Indicador visual discreto de conexao e porta ativa do ESCRIBA HUB no topo."
 }
