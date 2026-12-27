@@ -1,14 +1,14 @@
 {
-  "versao": "5.6.0",
-  "html": "gerador_capa_operacao_v5_6.html",
+  "versao": "5.6.1",
+  "html": "gerador_capa_operacao_v5_6_1.html",
   "arquivos": [
     "index.html",
-    "gerador_capa_operacao_v5_6.html",
+    "gerador_capa_operacao_v5_6_1.html",
     "manifest.json",
     "sw.js",
+    "versao.json",
     "icon-192.png",
-    "icon-512.png",
-    "versao.json"
+    "icon-512.png"
   ],
-  "notas": "Integracao com Perfil Unico do HUB (unidade e policiais) e preenchimento automatico via Painel de Controle / Formatador."
+  "notas": "Auto-descoberta automatica de portas do ESCRIBA HUB (8080-8095) para sincronizacao de unidade e policiais."
 }

@@ -1286,6 +1286,31 @@ function obterHubPortCapa() {
   } catch (e) { return 8080; }
 }
 
+async function descobrirHubCapa(host) {
+  const portPref = obterHubPortCapa();
+  const candidatas = Array.from(new Set([portPref, 8080, 8081, 8082, 8083, 8084, 8085, 8086, 8087, 8088, 8089, 8090, 8091, 8092, 8093, 8094, 8095].filter(n => n > 0)));
+  const testar = (ph) => new Promise((resolve, reject) => {
+    const ctrl = new AbortController();
+    const tmr = setTimeout(() => ctrl.abort(), 1200);
+    fetch(`http://${host}:${ph}/api/hub/apps-portas`, { signal: ctrl.signal, cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => {
+        clearTimeout(tmr);
+        if (d && d.ok && d.apps) resolve({ porta: Number(d.porta_hub) || ph, dados: d });
+        else reject();
+      })
+      .catch(() => { clearTimeout(tmr); reject(); });
+  });
+  try {
+    const achado = await Promise.any(candidatas.map(testar));
+    if (achado && achado.porta) {
+      try { localStorage.setItem('escriba_hub_port', String(achado.porta)); } catch (e) {}
+      return achado.porta;
+    }
+  } catch (e) {}
+  return portPref;
+}
+
 function selecionarPolicialHubCapa(idxStr) {
   if (idxStr === '') return;
   const p = policiaisHubCapa[Number(idxStr)];
@@ -1326,7 +1351,7 @@ function aplicarParametrosUrlCapa() {
 
 async function sincronizarPerfilHubCapa() {
   const host = window.location.hostname || '127.0.0.1';
-  const hubPort = obterHubPortCapa();
+  const hubPort = await descobrirHubCapa(host);
   try {
     const res = await fetch(`http://${host}:${hubPort}/api/hub/perfil`, { cache: 'no-store' });
     if (!res.ok) return;
