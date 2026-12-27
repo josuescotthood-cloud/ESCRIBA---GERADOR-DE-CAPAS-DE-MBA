@@ -1385,7 +1385,7 @@ async function sincronizarPerfilHubCapa() {
       if (elOrg && (!elOrg.value || elOrg.value === 'POLÍCIA CIVIL - RIO GRANDE DO SUL') && u.instituicao) {
         elOrg.value = [u.instituicao, u.estado].filter(Boolean).join(' — ');
       }
-      if (elDp && (u.delegacia || u.regiao) && (!elDp.value.trim() || /delegacia de polícia \/ seção/i.test(elDp.value))) {
+      if (elDp && (u.delegacia || u.regiao)) {
         elDp.value = [u.delegacia, u.regiao].filter(Boolean).join(' — ');
         if (typeof sincronizarCabecalhoComCampos === 'function') sincronizarCabecalhoComCampos();
       }
