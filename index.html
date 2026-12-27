@@ -510,6 +510,12 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
 
       <div class="box-equipe-manual">
         <h4>Inclusão Manual de Equipe Policial</h4>
+        <div style="margin-bottom:8px;">
+          <label>Puxar Policial Cadastrado no HUB / Formatador:</label>
+          <select id="eq-hub-policial" onchange="selecionarPolicialHubCapa(this.value)">
+            <option value="">-- Selecione um policial cadastrado no HUB --</option>
+          </select>
+        </div>
         <div class="grid-eq-manual">
           <div>
             <label>Nome do(s) Policial(is):</label>
@@ -1268,6 +1274,92 @@ if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || wi
     navigator.serviceWorker.register('./sw.js').catch(function() {});
   });
 }
+
+let policiaisHubCapa = [];
+
+function obterHubPortCapa() {
+  try {
+    const qs = new URLSearchParams(window.location.search);
+    const p = Number(qs.get('hub_port') || localStorage.getItem('escriba_hub_port') || 8080);
+    if (qs.get('hub_port')) localStorage.setItem('escriba_hub_port', String(p));
+    return p || 8080;
+  } catch (e) { return 8080; }
+}
+
+function selecionarPolicialHubCapa(idxStr) {
+  if (idxStr === '') return;
+  const p = policiaisHubCapa[Number(idxStr)];
+  if (!p) return;
+  document.getElementById('eq-nome').value = p.nome || '';
+  const cargoTxt = (p.det1 || '').toLowerCase();
+  const selC = document.getElementById('eq-cargo');
+  if (cargoTxt.includes('delegad')) selC.value = 'Delegado(a)';
+  else if (cargoTxt.includes('comiss')) selC.value = 'Comissário(a)';
+  else if (cargoTxt.includes('inspet')) selC.value = 'Inspetor(a)';
+  else if (cargoTxt.includes('escriv')) selC.value = 'Escrivão(a)';
+  else selC.value = 'Outros';
+  if (p.det3) document.getElementById('eq-lotacao').value = p.det3;
+}
+
+function aplicarParametrosUrlCapa() {
+  try {
+    const qs = new URLSearchParams(window.location.search);
+    const ip = (qs.get('ip') || '').trim();
+    const eproc = (qs.get('eproc') || '').trim();
+    const obs = (qs.get('obs') || '').trim();
+    const alvo = (qs.get('alvo') || '').trim();
+    if (ip || eproc) {
+      const procTxt = [eproc ? 'Processo nº ' + eproc : '', ip].filter(Boolean).join(' — ');
+      const elProc = document.getElementById('i-proc');
+      if (elProc) elProc.value = procTxt;
+    }
+    if (alvo) {
+      const elNome = document.getElementById('i-nome');
+      if (elNome) elNome.value = alvo;
+    }
+    if (obs) {
+      const elObs = document.getElementById('i-obs');
+      if (elObs) elObs.value = obs;
+    }
+  } catch (e) {}
+}
+
+async function sincronizarPerfilHubCapa() {
+  const host = window.location.hostname || '127.0.0.1';
+  const hubPort = obterHubPortCapa();
+  try {
+    const res = await fetch(`http://${host}:${hubPort}/api/hub/perfil`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const j = await res.json();
+    if (!j || !j.ok || !j.perfil) return;
+    const pf = j.perfil;
+    if (pf.unidade) {
+      const u = pf.unidade;
+      const elOrg = document.getElementById('i-orgao');
+      const elDp = document.getElementById('i-dp');
+      if (elOrg && (!elOrg.value || elOrg.value === 'POLÍCIA CIVIL - RIO GRANDE DO SUL') && u.instituicao) {
+        elOrg.value = [u.instituicao, u.estado].filter(Boolean).join(' — ');
+      }
+      if (elDp && !elDp.value.trim() && (u.delegacia || u.regiao)) {
+        elDp.value = [u.delegacia, u.regiao].filter(Boolean).join(' — ');
+        if (typeof sincronizarCabecalhoComCampos === 'function') sincronizarCabecalhoComCampos();
+      }
+    }
+    if (Array.isArray(pf.policiais) && pf.policiais.length) {
+      policiaisHubCapa = pf.policiais;
+      const sel = document.getElementById('eq-hub-policial');
+      if (sel) {
+        sel.innerHTML = '<option value="">-- Selecione um policial cadastrado no HUB --</option>' +
+          policiaisHubCapa.map((p, idx) => `<option value="${idx}">${p.nome}${p.det1 ? ' — ' + p.det1 : ''}</option>`).join('');
+      }
+    }
+  } catch (e) {}
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  aplicarParametrosUrlCapa();
+  sincronizarPerfilHubCapa();
+});
 </script>
 </body>
 </html>

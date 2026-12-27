@@ -1,0 +1,14 @@
+{
+  "versao": "5.6.0",
+  "html": "gerador_capa_operacao_v5_6.html",
+  "arquivos": [
+    "index.html",
+    "gerador_capa_operacao_v5_6.html",
+    "manifest.json",
+    "sw.js",
+    "icon-192.png",
+    "icon-512.png",
+    "versao.json"
+  ],
+  "notas": "Integracao com Perfil Unico do HUB (unidade e policiais) e preenchimento automatico via Painel de Controle / Formatador."
+}
