@@ -1398,7 +1398,9 @@ async function sincronizarPerfilHubCapa() {
           policiaisHubCapa.map((p, idx) => `<option value="${idx}">${p.nome}${p.det1 ? ' — ' + p.det1 : ''}</option>`).join('');
       }
     }
-  } catch (e) {}
+  } catch (e) {
+    atualizarPillHubCapa(false, null);
+  }
 }
 
 window.addEventListener('DOMContentLoaded', () => {

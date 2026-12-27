@@ -1,9 +1,9 @@
 {
-  "versao": "5.6.3",
-  "html": "gerador_capa_operacao_v5_6_3.html",
+  "versao": "5.6.5",
+  "html": "gerador_capa_operacao_v5_6_5.html",
   "arquivos": [
     "index.html",
-    "gerador_capa_operacao_v5_6_3.html",
+    "gerador_capa_operacao_v5_6_5.html",
     "manifest.json",
     "sw.js",
     "versao.json",
