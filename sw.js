@@ -1,4 +1,4 @@
-const CACHE_NAME = 'capa-operacao-pcrs-v5-5-0';
+const CACHE_NAME = 'capa-operacao-pcrs-v5-6-6';
 const ASSETS = [
   './',
   './index.html',
