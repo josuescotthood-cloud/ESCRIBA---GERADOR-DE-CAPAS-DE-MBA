@@ -1,7 +1,7 @@
 {
   "name": "Gerador de Capa de Operação — Polícia Civil RS",
   "short_name": "Capa Operação",
-  "version": "5.6.7",
+  "version": "5.6.8",
   "description": "Gerador de Capa de Operação (MBA) com grade para equipe policial e QR Codes de geolocalização — Polícia Civil RS",
   "start_url": "./",
   "scope": "./",

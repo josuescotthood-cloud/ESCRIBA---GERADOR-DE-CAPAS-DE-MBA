@@ -426,29 +426,32 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
   @page { size: A4 portrait; margin: 0; }
 }
 
-/* === PADRONIZACAO UNIVERSAL CABECALHO ESCRIBA APPs === */
+
+/* === PADRONIZACAO UNIVERSAL CABECALHO ESCRIBA APPs v2 === */
 .aop-header, .topo-preto, .topbar {
   background: #000000 !important;
   color: #ffffff !important;
-  border-bottom: 4px solid #c59b27 !important;
-  padding: 10px 18px !important;
+  border-bottom: 3px solid #c59b27 !important;
+  padding: 8px 16px !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
   justify-content: center !important;
-  gap: 8px !important;
+  gap: 6px !important;
+  min-height: 0 !important;
   box-shadow: 0 2px 8px rgba(0,0,0,0.35) !important;
 }
 .aop-header-brand, .topbar-left, .topo-preto-brand {
   display: flex !important;
+  flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 16px !important;
+  gap: 14px !important;
   width: 100% !important;
 }
 .aop-logo-box, .topbar .logo-box, .topo-logo-box {
-  width: 92px !important;
-  height: 92px !important;
+  width: 76px !important;
+  height: 76px !important;
   border-radius: 10px !important;
   border: 2px solid #c59b27 !important;
   background: #020617 !important;
@@ -458,7 +461,7 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
   justify-content: center !important;
   overflow: hidden !important;
   flex-shrink: 0 !important;
-  box-shadow: 0 4px 14px rgba(212,175,55,0.28) !important;
+  box-shadow: 0 3px 10px rgba(212,175,55,0.28) !important;
 }
 .aop-logo-box img, .topbar .logo-box img, .topo-logo-box img {
   width: 100% !important;
@@ -495,7 +498,7 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
   font-family: "Arial Black", Arial, sans-serif !important;
 }
 .aop-title-group h1, .aop-title-group p, .aop-title-group small,
-.aop-title-group h1 span, .aop-title-group .aop-subtitle-app, .aop-title-group .aop-subtitle-titulo,
+.aop-title-group .aop-subtitle-app, .aop-title-group .aop-subtitle-titulo,
 .topbar-titles h1, .topbar-titles p,
 .topo-preto-txt h1, .topo-preto-txt h2, .topo-preto-txt p, .topo-preto-txt small {
   font-family: "Arial Black", Arial, sans-serif !important;
@@ -503,22 +506,38 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
   font-weight: 900 !important;
   color: #ffffff !important;
   text-align: center !important;
-  line-height: 1.3 !important;
+  line-height: 1.25 !important;
   margin: 1px 0 !important;
-  letter-spacing: 0.5px !important;
+  letter-spacing: 0.4px !important;
   text-transform: uppercase !important;
+  display: block !important;
+}
+.aop-title-group h1 span, .topbar-titles h1 span, .topo-preto-txt h1 span {
+  font-family: "Arial Black", Arial, sans-serif !important;
+  font-size: 12pt !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+  display: inline !important;
+}
+.aop-title-group > p:last-of-type,
+.topbar-titles > p:last-of-type,
+.topo-preto-txt > p:last-of-type,
+.aop-title-group .aop-subtitle-titulo {
+  color: #fde047 !important;
 }
 .aop-header-actions, .topbar-actions, .topo-actions-row {
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 8px !important;
+  gap: 6px !important;
   width: 100% !important;
-  margin-top: 6px !important;
+  margin-top: 2px !important;
+  padding-top: 6px !important;
+  border-top: 1px solid rgba(255,255,255,0.14) !important;
 }
 @media (max-width: 680px) {
-  .aop-logo-box, .topbar .logo-box, .topo-logo-box { width: 68px !important; height: 68px !important; }
+  .aop-logo-box, .topbar .logo-box, .topo-logo-box { width: 60px !important; height: 60px !important; }
   .aop-flag-box, .topbar .flag-box, .topo-flag-box { width: 72px !important; height: 48px !important; }
   .aop-title-group h1, .aop-title-group p, .aop-title-group small,
   .aop-title-group h1 span, .aop-title-group .aop-subtitle-app, .aop-title-group .aop-subtitle-titulo,
@@ -546,10 +565,7 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
       <p class="aop-subtitle-app" id="topo-subtitulo-unidade">Delegacia de Polícia / Seção / Regional</p>
       <p class="aop-subtitle-titulo">GERADOR DE CAPA DE OPERAÇÃO</p>
 
-  <div class="topbar-actions no-print">
-    <button type="button" class="btn-topo btn-outline-topo" id="hub-status-pill" onclick="sincronizarPerfilHubCapa()" title="Status da conexão com o ESCRIBA HUB (clique para ressincronizar)" style="font-size:11px; border-radius:999px; padding:4px 10px;">⚪ HUB...</button>
-    <button type="button" class="btn-topo btn-outline-topo" id="btn-modo-noturno" onclick="alternarModoNoturno()">🌙 Modo Noturno</button>
-  </div>
+  
 
     </div>
 
@@ -563,6 +579,11 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
         <circle cx="45" cy="30" r="5" fill="#15803d"></circle>
       </svg>
     </div>
+  </div>
+
+  <div class="topbar-actions no-print">
+    <button type="button" class="btn-topo btn-outline-topo" id="hub-status-pill" onclick="sincronizarPerfilHubCapa()" title="Status da conexão com o ESCRIBA HUB (clique para ressincronizar)" style="font-size:11px; border-radius:999px; padding:4px 10px;">⚪ HUB...</button>
+    <button type="button" class="btn-topo btn-outline-topo" id="btn-modo-noturno" onclick="alternarModoNoturno()">🌙 Modo Noturno</button>
   </div>
 </header>
 
@@ -705,7 +726,7 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
 
 <footer class="aop-footer no-print">
   <span id="rodape-unidade-texto">Gerador de Capa de Operação — Polícia Civil RS</span>
-  <span class="aop-footer-dev">Desenvolvedor: Escrivão Josué Scott Hood Fernandes | Contato: (53) 99927-9492 | Versão 5.6.7</span>
+  <span class="aop-footer-dev">Desenvolvedor: Escrivão Josué Scott Hood Fernandes | Contato: (53) 99927-9492 | Versão 5.6.8</span>
 </footer>
 
 <div id="toast-aviso" class="toast-aviso no-print"></div>

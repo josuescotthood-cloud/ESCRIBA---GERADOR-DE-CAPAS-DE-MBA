@@ -1,14 +1,14 @@
 {
-  "versao": "5.6.7",
-  "html": "gerador_capa_operacao_v5_6_7.html",
+  "versao": "5.6.8",
+  "html": "gerador_capa_operacao_v5_6_8.html",
   "arquivos": [
     "index.html",
-    "gerador_capa_operacao_v5_6_7.html",
+    "gerador_capa_operacao_v5_6_8.html",
     "manifest.json",
     "sw.js",
     "versao.json",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Padronizacao universal do cabecalho (Arial Black 12, texto centralizado entre logo e bandeira, botoes em linha abaixo do texto) e exemplos atualizados para 2027."
+  "notas": "Padronizacao universal v2 do cabecalho (Arial Black 12pt centralizado entre logo ESCRIBA e Bandeira RS, botoes em linha abaixo do texto, Brasao PCRS exclusivo na impressao) e exemplos atualizados para 2027."
 }
