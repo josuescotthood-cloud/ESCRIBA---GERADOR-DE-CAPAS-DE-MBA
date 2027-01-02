@@ -1,14 +1,14 @@
 {
-  "versao": "5.6.6",
-  "html": "gerador_capa_operacao_v5_6_6.html",
+  "versao": "5.6.7",
+  "html": "gerador_capa_operacao_v5_6_7.html",
   "arquivos": [
     "index.html",
-    "gerador_capa_operacao_v5_6_6.html",
+    "gerador_capa_operacao_v5_6_7.html",
     "manifest.json",
     "sw.js",
     "versao.json",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "v5.6.6: Exibicao completa da capa A4 no celular (escala automatica responsiva sem corte lateral) e fim dos travamentos mobile (compressao automatica de fotos, QRCode nao-bloqueante e descoberta de rede leve)."
+  "notas": "Padronizacao universal do cabecalho (Arial Black 12, texto centralizado entre logo e bandeira, botoes em linha abaixo do texto) e exemplos atualizados para 2027."
 }
