@@ -427,7 +427,7 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
 }
 
 
-/* === PADRONIZACAO UNIVERSAL CABECALHO ESCRIBA APPs v2 === */
+/* === PADRONIZACAO UNIVERSAL CABECALHO ESCRIBA APPs v5 === */
 .aop-header, .topo-preto, .topbar {
   background: #000000 !important;
   color: #ffffff !important;
@@ -498,7 +498,7 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
   font-family: "Arial Black", Arial, sans-serif !important;
 }
 .aop-title-group h1, .aop-title-group p, .aop-title-group small,
-.aop-title-group .aop-subtitle-app, .aop-title-group .aop-subtitle-titulo,
+.aop-title-group h1 span, .aop-title-group .aop-subtitle-app, .aop-title-group .aop-subtitle-titulo,
 .topbar-titles h1, .topbar-titles p,
 .topo-preto-txt h1, .topo-preto-txt h2, .topo-preto-txt p, .topo-preto-txt small {
   font-family: "Arial Black", Arial, sans-serif !important;
@@ -506,24 +506,23 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
   font-weight: 900 !important;
   color: #ffffff !important;
   text-align: center !important;
-  line-height: 1.25 !important;
+  line-height: 1.28 !important;
   margin: 1px 0 !important;
   letter-spacing: 0.4px !important;
   text-transform: uppercase !important;
-  display: block !important;
 }
-.aop-title-group h1 span, .topbar-titles h1 span, .topo-preto-txt h1 span {
-  font-family: "Arial Black", Arial, sans-serif !important;
-  font-size: 12pt !important;
-  font-weight: 900 !important;
-  color: #ffffff !important;
-  display: inline !important;
-}
-.aop-title-group > p:last-of-type,
-.topbar-titles > p:last-of-type,
-.topo-preto-txt > p:last-of-type,
-.aop-title-group .aop-subtitle-titulo {
-  color: #fde047 !important;
+.aop-title-group .escriba-hdr-app,
+.topbar-titles .escriba-hdr-app,
+.topo-preto-txt .escriba-hdr-app {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%) !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 5px !important;
+  padding: 2px 14px !important;
+  margin-top: 4px !important;
+  display: inline-block !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45) !important;
+  letter-spacing: 0.7px !important;
 }
 .aop-header-actions, .topbar-actions, .topo-actions-row {
   display: flex !important;
@@ -532,19 +531,69 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
   justify-content: center !important;
   gap: 6px !important;
   width: 100% !important;
+  max-width: none !important;
   margin-top: 2px !important;
   padding-top: 6px !important;
   border-top: 1px solid rgba(255,255,255,0.14) !important;
 }
+.aop-header-actions > *, .topbar-actions > *, .topo-actions-row > * {
+  white-space: nowrap !important;
+}
+.btn-orgao-hdr {
+  background: #c59b27 !important;
+  color: #000000 !important;
+  border: 1px solid #fde047 !important;
+  border-radius: 999px !important;
+  padding: 4px 11px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  font-family: "Segoe UI", Arial, sans-serif !important;
+  line-height: 1.25 !important;
+}
+.btn-orgao-hdr:hover { opacity: 0.9 !important; }
+#escriba-modal-orgao {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.68);
+  z-index: 99999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+#escriba-modal-orgao.aberto { display: flex; }
+#escriba-modal-orgao .em-box {
+  background: #ffffff;
+  color: #0f172a;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  border-top: 4px solid #c59b27;
+  text-align: left;
+}
+#escriba-modal-orgao .em-box h3 { margin: 0 0 4px 0; font-size: 16px; color: #0f172a; }
+#escriba-modal-orgao .em-sub { margin: 0 0 12px 0; font-size: 12px; color: #475569; }
+#escriba-modal-orgao .em-fg { margin-bottom: 9px; }
+#escriba-modal-orgao .em-fg label { display: block; font-size: 12px; font-weight: 700; color: #1e293b; margin-bottom: 3px; }
+#escriba-modal-orgao .em-fg input { width: 100%; box-sizing: border-box; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; background: #fff; color: #0f172a; }
+#escriba-modal-orgao .em-acts { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+#escriba-modal-orgao .em-btn { border: none; border-radius: 6px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+#escriba-modal-orgao .em-cancel { background: #e2e8f0; color: #1e293b; }
+#escriba-modal-orgao .em-sync { background: #475569; color: #ffffff; }
+#escriba-modal-orgao .em-local { background: #0284c7; color: #ffffff; }
+#escriba-modal-orgao .em-all { background: #15803d; color: #ffffff; }
 @media (max-width: 680px) {
-  .aop-logo-box, .topbar .logo-box, .topo-logo-box { width: 60px !important; height: 60px !important; }
+  .aop-logo-box, .topbar .logo-box, .topo-logo-box { width: 64px !important; height: 64px !important; }
   .aop-flag-box, .topbar .flag-box, .topo-flag-box { width: 72px !important; height: 48px !important; }
   .aop-title-group h1, .aop-title-group p, .aop-title-group small,
   .aop-title-group h1 span, .aop-title-group .aop-subtitle-app, .aop-title-group .aop-subtitle-titulo,
   .topbar-titles h1, .topbar-titles p,
   .topo-preto-txt h1, .topo-preto-txt h2, .topo-preto-txt p { font-size: 10pt !important; }
 }
-
 </style>
 </head>
 <body>
@@ -561,12 +610,10 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
     </div>
 
     <div class="aop-title-group">
-      <h1 id="topo-orgao-titulo">POLÍCIA CIVIL - RIO GRANDE DO SUL</h1>
-      <p class="aop-subtitle-app" id="topo-subtitulo-unidade">Delegacia de Polícia / Seção / Regional</p>
-      <p class="aop-subtitle-titulo">GERADOR DE CAPA DE OPERAÇÃO</p>
-
-  
-
+      <h1 id="topo-orgao-titulo" class="escriba-hdr-estado">ESTADO DO RIO GRANDE DO SUL - POLÍCIA CIVIL</h1>
+      <p class="escriba-hdr-orgao">DPI - 7ª REGIÃO POLICIAL</p>
+      <p class="aop-subtitle-app escriba-hdr-del" id="topo-subtitulo-unidade">DELEGACIA DE POLÍCIA</p>
+      <p class="aop-subtitle-titulo escriba-hdr-app">GERADOR DE CAPA DE OPERAÇÃO</p>
     </div>
 
     <div class="aop-flag-box" id="aopFlagBox" style="cursor: default;">
@@ -582,6 +629,7 @@ body.dark-mode .tabela-eq-painel td { border-color: #334155; }
   </div>
 
   <div class="topbar-actions no-print">
+      <button type="button" class="btn-orgao-hdr" onclick="window.__ESCRIBA_HDR_MGR.abrir()" title="Configurar Estado, Órgão, Departamento, Região Policial e Delegacia">🏛️ Órgão / Unidade</button>
     <button type="button" class="btn-topo btn-outline-topo" id="hub-status-pill" onclick="sincronizarPerfilHubCapa()" title="Status da conexão com o ESCRIBA HUB (clique para ressincronizar)" style="font-size:11px; border-radius:999px; padding:4px 10px;">⚪ HUB...</button>
     <button type="button" class="btn-topo btn-outline-topo" id="btn-modo-noturno" onclick="alternarModoNoturno()">🌙 Modo Noturno</button>
   </div>
@@ -1620,6 +1668,183 @@ window.addEventListener('DOMContentLoaded', () => {
   aplicarParametrosUrlCapa();
   sincronizarPerfilHubCapa();
 });
+</script>
+
+<div id="escriba-modal-orgao" class="no-print" role="dialog" aria-modal="true">
+  <div class="em-box">
+    <h3>🏛️ Configurar Órgão / Região / Unidade</h3>
+    <p class="em-sub">Aplicativo: <strong>GERADOR DE CAPA DE OPERAÇÃO</strong></p>
+    <div class="em-fg"><label for="em-estado">1. Estado:</label><input type="text" id="em-estado" placeholder="Ex: ESTADO DO RIO GRANDE DO SUL"></div>
+    <div class="em-fg"><label for="em-orgao">2. Órgão / Instituição:</label><input type="text" id="em-orgao" placeholder="Ex: POLÍCIA CIVIL"></div>
+    <div class="em-fg"><label for="em-departamento">3. Departamento:</label><input type="text" id="em-departamento" placeholder="Ex: DPI"></div>
+    <div class="em-fg"><label for="em-regiao">4. Região Policial (opcional):</label><input type="text" id="em-regiao" placeholder="Ex: 7ª REGIÃO POLICIAL"></div>
+    <div class="em-fg"><label for="em-delegacia">5. Delegacia / Unidade:</label><input type="text" id="em-delegacia" placeholder="Ex: DELEGACIA DE POLÍCIA"></div>
+    <div id="em-msg" style="font-size:11.5px; color:#0369a1; min-height:16px; margin-top:4px;"></div>
+    <div class="em-acts">
+      <button type="button" class="em-btn em-cancel" onclick="window.__ESCRIBA_HDR_MGR.fechar()">Cancelar</button>
+      <button type="button" class="em-btn em-sync" onclick="window.__ESCRIBA_HDR_MGR.sincronizar(true)">🔄 Puxar do HUB</button>
+      <button type="button" class="em-btn em-local" onclick="window.__ESCRIBA_HDR_MGR.salvar(false)">Salvar só neste App</button>
+      <button type="button" class="em-btn em-all" onclick="window.__ESCRIBA_HDR_MGR.salvar(true)">Aplicar a Todos (HUB)</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var APP_ID = "capa_operacao";
+  var KEY_CUSTOM = "escriba_hdr_custom_" + APP_ID;
+  var PADRAO = {
+    estado: "ESTADO DO RIO GRANDE DO SUL",
+    instituicao: "POLÍCIA CIVIL",
+    departamento: "DPI",
+    regiao: "",
+    delegacia: "DELEGACIA DE POLÍCIA"
+  };
+
+  function lerCustom() {
+    try {
+      var raw = localStorage.getItem(KEY_CUSTOM);
+      if (!raw) return null;
+      var obj = JSON.parse(raw);
+      return (obj && typeof obj === "object") ? obj : null;
+    } catch (e) { return null; }
+  }
+
+  function aplicarNaTela(u) {
+    var d = Object.assign({}, PADRAO, u || {});
+    var l1 = [d.estado, d.instituicao].filter(Boolean).join(" - ") || "ESTADO DO RIO GRANDE DO SUL - POLÍCIA CIVIL";
+    var l2 = [d.departamento, d.regiao].filter(Boolean).join(" - ");
+    var l3 = d.delegacia || "DELEGACIA DE POLÍCIA";
+    document.querySelectorAll(".escriba-hdr-estado").forEach(function(el){ el.textContent = l1; });
+    document.querySelectorAll(".escriba-hdr-orgao").forEach(function(el){
+      el.textContent = l2;
+      el.style.display = l2 ? "" : "none";
+    });
+    document.querySelectorAll(".escriba-hdr-del").forEach(function(el){ el.textContent = l3; });
+    window.__ESCRIBA_HDR_ATUAL = d;
+  }
+
+  async function descobrirPortaHub() {
+    var host = window.location.hostname || "127.0.0.1";
+    var qs = new URLSearchParams(window.location.search || "");
+    var qHub = Number(qs.get("hub_port"));
+    var saved = 0;
+    try { saved = Number(localStorage.getItem("escriba_hub_port") || 0); } catch (e) {}
+    var prio = [];
+    if (qHub > 0) prio.push(qHub);
+    if (saved > 0 && prio.indexOf(saved) === -1) prio.push(saved);
+    var faixa = [];
+    for (var p = 8080; p <= 8095; p++) { if (prio.indexOf(p) === -1) faixa.push(p); }
+    var testar = async function(ph) {
+      try {
+        var ctrl = new AbortController();
+        var tmr = setTimeout(function(){ ctrl.abort(); }, 700);
+        var r = await fetch("http://" + host + ":" + ph + "/api/hub/perfil", { cache: "no-store", signal: ctrl.signal });
+        clearTimeout(tmr);
+        if (!r.ok) return null;
+        var j = await r.json();
+        if (j && j.ok && j.perfil) return { ph: ph, perfil: j.perfil };
+      } catch (e) {}
+      return null;
+    };
+    for (var i = 0; i < prio.length; i++) {
+      var hit = await testar(prio[i]);
+      if (hit) return hit;
+    }
+    var resps = await Promise.all(faixa.map(testar));
+    return resps.find(Boolean) || null;
+  }
+
+  async function sincronizar(forcarDoHub) {
+    var custom = lerCustom();
+    if (custom && !forcarDoHub) {
+      aplicarNaTela(custom);
+      return true;
+    }
+    var achado = await descobrirPortaHub();
+    if (achado && achado.perfil && achado.perfil.unidade) {
+      try { localStorage.setItem("escriba_hub_port", String(achado.ph)); } catch (e) {}
+      if (forcarDoHub) {
+        try { localStorage.removeItem(KEY_CUSTOM); } catch (e) {}
+      }
+      aplicarNaTela(achado.perfil.unidade);
+      var msgEl = document.getElementById("em-msg");
+      if (forcarDoHub && msgEl) {
+        msgEl.textContent = "Dados carregados do ESCRIBA HUB (:" + achado.ph + ").";
+        preencherCampos(achado.perfil.unidade);
+      }
+      return true;
+    }
+    if (!custom) aplicarNaTela(PADRAO);
+    if (forcarDoHub) {
+      var msgEl2 = document.getElementById("em-msg");
+      if (msgEl2) msgEl2.textContent = "ESCRIBA HUB não localizado nas portas 8080–8095.";
+    }
+    return false;
+  }
+
+  function preencherCampos(u) {
+    var d = Object.assign({}, PADRAO, u || {});
+    document.getElementById("em-estado").value = d.estado || "";
+    document.getElementById("em-orgao").value = d.instituicao || "";
+    document.getElementById("em-departamento").value = d.departamento !== undefined ? d.departamento : "DPI";
+    document.getElementById("em-regiao").value = d.regiao || "";
+    document.getElementById("em-delegacia").value = d.delegacia || "";
+  }
+
+  window.__ESCRIBA_HDR_MGR = {
+    abrir: function() {
+      var cur = lerCustom() || window.__ESCRIBA_HDR_ATUAL || PADRAO;
+      preencherCampos(cur);
+      var msgEl = document.getElementById("em-msg");
+      if (msgEl) msgEl.textContent = lerCustom() ? "Modo atual: Personalizado neste App." : "Modo atual: Sincronizado com o ESCRIBA HUB.";
+      document.getElementById("escriba-modal-orgao").classList.add("aberto");
+    },
+    fechar: function() {
+      document.getElementById("escriba-modal-orgao").classList.remove("aberto");
+    },
+    sincronizar: sincronizar,
+    salvar: async function(aplicarTodos) {
+      var dados = {
+        estado: document.getElementById("em-estado").value.trim(),
+        instituicao: document.getElementById("em-orgao").value.trim(),
+        departamento: document.getElementById("em-departamento").value.trim(),
+        regiao: document.getElementById("em-regiao").value.trim(),
+        delegacia: document.getElementById("em-delegacia").value.trim()
+      };
+      if (!aplicarTodos) {
+        try { localStorage.setItem(KEY_CUSTOM, JSON.stringify(dados)); } catch (e) {}
+        aplicarNaTela(dados);
+        this.fechar();
+        return;
+      }
+      try { localStorage.removeItem(KEY_CUSTOM); } catch (e) {}
+      aplicarNaTela(dados);
+      var achado = await descobrirPortaHub();
+      var host = window.location.hostname || "127.0.0.1";
+      if (achado) {
+        try {
+          var r = await fetch("http://" + host + ":" + achado.ph + "/api/hub/perfil", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ unidade: dados })
+          });
+          if (r.ok) {
+            this.fechar();
+            return;
+          }
+        } catch (e) {}
+      }
+      try { localStorage.setItem(KEY_CUSTOM, JSON.stringify(dados)); } catch (e) {}
+      var msgEl = document.getElementById("em-msg");
+      if (msgEl) msgEl.textContent = "Salvo neste App, mas o ESCRIBA HUB não respondeu para aplicar nos demais.";
+    }
+  };
+
+  window.addEventListener("DOMContentLoaded", function(){
+    setTimeout(function(){ sincronizar(false); }, 150);
+    setTimeout(function(){ sincronizar(false); }, 950);
+  });
+})();
 </script>
 </body>
 </html>
